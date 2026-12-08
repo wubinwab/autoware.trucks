@@ -8,6 +8,10 @@ add_executable(test_reference_path test_reference_path.cpp)
 target_link_libraries(test_reference_path PRIVATE planning fusion ${OpenCV_LIBS})
 add_test(NAME reference_path COMMAND test_reference_path)
 
+add_executable(test_heading_chord test_heading_chord.cpp)
+target_link_libraries(test_heading_chord PRIVATE planning fusion ${OpenCV_LIBS})
+add_test(NAME heading_chord COMMAND test_heading_chord)
+
 add_executable(test_path_consensus test_path_consensus.cpp)
 target_link_libraries(test_path_consensus PRIVATE fusion ${OpenCV_LIBS})
 add_test(NAME path_consensus COMMAND test_path_consensus
@@ -28,6 +32,10 @@ add_test(NAME longitudinal_free_accel COMMAND test_longitudinal_free_accel)
 add_executable(test_curve_preview test_curve_preview.cpp)
 target_link_libraries(test_curve_preview PRIVATE planning)
 add_test(NAME curve_preview COMMAND test_curve_preview)
+
+add_executable(test_steer_assist test_steer_assist.cpp)
+target_link_libraries(test_steer_assist PRIVATE planning)
+add_test(NAME steer_assist COMMAND test_steer_assist)
 
 add_executable(test_truck_safety test_truck_safety.cpp)
 target_link_libraries(test_truck_safety PRIVATE planning)
